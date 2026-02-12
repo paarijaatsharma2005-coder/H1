@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Hug Day Yashasvi 🤗</title>
+
+<style>
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to bottom, #ffd6e8, #fff5fa);
+    color: #b30059;
+    overflow-x: hidden;
+    transition: transform 0.2s ease;
+}
+
+/* Main Box */
+.container {
+    margin-top: 60px;
+    background: white;
+    width: 90%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 0 20px rgba(255,105,180,0.4);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Hug Emoji */
+#hug {
+    font-size: 120px;
+    margin: 20px 0;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+/* Hug animation */
+.hugging {
+    transform: scale(1.2);
+}
+
+/* Message */
+#message {
+    font-size: 18px;
+    min-height: 50px;
+}
+
+/* Final */
+#final {
+    display: none;
+    font-size: 22px;
+    margin-top: 20px;
+    color: #cc0066;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: 0;
+    font-size: 20px;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>Happy Hug Day 🤗<br>Yashasvi ❤️</h1>
+
+<p>Click to receive the warmest hug 🥰</p>
+
+<div id="hug">🤗</div>
+
+<div id="message">Waiting to hug you tight 💕</div>
+
+<div id="final">
+The tightest hug forever 🤗💖<br>
+I never want to let you go ❤️
+</div>
+
+</div>
+
+<script>
+
+const hug = document.getElementById("hug");
+const message = document.getElementById("message");
+const finalMsg = document.getElementById("final");
+const music = document.getElementById("music");
+
+let hugCount = 0;
+const maxHugs = 8;
+
+const messages = [
+  "First hug of the day 🤗❤️",
+  "Feeling safe in your arms 🥰",
+  "Warm and cozy 💕",
+  "You are my comfort place 🫶",
+  "I could stay like this forever 😘",
+  "Another tight hug 🤗",
+  "Never letting go 💖",
+  "Forever in your arms ❤️"
+];
+
+hug.addEventListener("click", () => {
+
+    if(hugCount >= maxHugs) return;
+
+    /* Start music on first hug */
+    if(music.paused){
+        music.play();
+    }
+
+    hugCount++;
+
+    /* Hug animation */
+    hug.classList.add("hugging");
+    document.body.style.transform = "scale(0.98)";
+
+    setTimeout(() => {
+        hug.classList.remove("hugging");
+        document.body.style.transform = "scale(1)";
+    }, 300);
+
+    /* Show message */
+    message.innerHTML = messages[hugCount - 1];
+
+    /* Floating hearts */
+    createHeart();
+
+    /* Final hug */
+    if(hugCount === maxHugs){
+        setTimeout(() => {
+            finalMsg.style.display = "block";
+        }, 600);
+    }
+
+});
+
+
+/* Hearts function */
+function createHeart(){
+
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+        (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 4000);
+}
+
+</script>
+
+</body>
+</html>
